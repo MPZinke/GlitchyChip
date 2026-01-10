@@ -13,7 +13,7 @@ export default class Point
 	}
 
 
-	sub(decrement: number)
+	sub(decrement: number): Point
 	{
 		return new Point(this.x-decrement, this.y);
 	}

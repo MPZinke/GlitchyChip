@@ -1,13 +1,19 @@
 
 
 import Point from "./point.js";
-import { GateType } from "./Types.d.js";
 
 
-class Gate
+export enum GateType
+{
+	AND,
+	OR,
+}
+
+
+export class Gate
 {
 	public readonly opening: number;
-	public readonly position: Point;
+	public position: Point;
 	public readonly type: GateType;
 
 
@@ -16,5 +22,11 @@ class Gate
 		this.opening = opening;
 		this.position = position;
 		this.type = type;
+	}
+
+
+	sub(decrement: number)
+	{
+		this.position = this.position.sub(decrement);
 	}
 }
